@@ -1,12 +1,13 @@
 package com.moos2333.moreswordarts.config;
 
+import com.moos2333.moreswordarts.Tags;
 import net.minecraftforge.common.config.Config;
 import net.minecraftforge.common.config.ConfigManager;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-@Config(modid = "moreswordarts", category = "aerial_slash")
+@Config(modid = Tags.MOD_ID, category = "aerial_slash")
 public class ModConfig {
 
     public static AerialSlashConfig aerialSlash = new AerialSlashConfig();
@@ -24,12 +25,12 @@ public class ModConfig {
         public float hoverMoveFactor = 0.1F;
     }
 
-    @Mod.EventBusSubscriber(modid = "moreswordarts")
+    @Mod.EventBusSubscriber(modid = Tags.MOD_ID)
     public static class EventHandler {
         @SubscribeEvent
         public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
-            if (event.getModID().equals("moreswordarts")) {
-                ConfigManager.sync("moreswordarts", Config.Type.INSTANCE);
+            if (event.getModID().equals(Tags.MOD_ID)) {
+                ConfigManager.sync(Tags.MOD_ID, Config.Type.INSTANCE);
             }
         }
     }

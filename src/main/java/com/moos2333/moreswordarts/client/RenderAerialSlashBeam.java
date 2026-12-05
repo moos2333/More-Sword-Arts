@@ -42,11 +42,11 @@ public class RenderAerialSlashBeam extends Render<EntityAerialSlashBeam> {
         GlStateManager.rotate(-this.renderManager.playerViewX, 1.0F, 0.0F, 0.0F);
         GlStateManager.color(1.0F, 1.0F, 1.0F);
 
-        buffer.begin(7, DefaultVertexFormats.POSITION_TEX_NORMAL);
-        buffer.pos(-0.5F, -0.25F, 0.0F).tex(0.0F, 1.0F).normal(0.0F, 1.0F, 0.0F).endVertex();
-        buffer.pos(0.5F, -0.25F, 0.0F).tex(1.0F, 1.0F).normal(0.0F, 1.0F, 0.0F).endVertex();
-        buffer.pos(0.5F, 0.75F, 0.0F).tex(1.0F, 0.0F).normal(0.0F, 1.0F, 0.0F).endVertex();
-        buffer.pos(-0.5F, 0.75F, 0.0F).tex(0.0F, 0.0F).normal(0.0F, 1.0F, 0.0F).endVertex();
+        buffer.begin(7, DefaultVertexFormats.POSITION_TEX);
+        buffer.pos(-0.5F, -0.25F, 0.0F).tex(0.0F, 1.0F).endVertex();
+        buffer.pos(0.5F, -0.25F, 0.0F).tex(1.0F, 1.0F).endVertex();
+        buffer.pos(0.5F, 0.75F, 0.0F).tex(1.0F, 0.0F).endVertex();
+        buffer.pos(-0.5F, 0.75F, 0.0F).tex(0.0F, 0.0F).endVertex();
         tessellator.draw();
 
         GlStateManager.enableCull();

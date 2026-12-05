@@ -191,7 +191,10 @@ public class AerialSlash extends SkillActive {
     private void triggerVisualFeedback(World world, EntityPlayer player) {
         if (!world.isRemote) {
             PlayerUtils.playSoundAtEntity(world, player, ModSounds.WHOOSH, SoundCategory.PLAYERS, 0.6F, 0.8F);
-            DSSPlayerInfo.get(player).setAttackCooldown(10);
+            DSSPlayerInfo info = DSSPlayerInfo.get(player);
+            if (info != null) {
+                info.setAttackCooldown(10);
+            }
         }
         player.swingArm(EnumHand.MAIN_HAND);
         player.resetCooldown();

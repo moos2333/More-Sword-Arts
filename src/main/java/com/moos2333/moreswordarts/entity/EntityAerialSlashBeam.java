@@ -4,6 +4,7 @@ import dynamicswordskills.util.DamageUtils;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityThrowable;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.World;
@@ -60,5 +61,21 @@ public class EntityAerialSlashBeam extends EntityThrowable {
             }
             this.setDead();
         }
+    }
+
+    @Override
+    public void writeEntityToNBT(NBTTagCompound compound) {
+        super.writeEntityToNBT(compound);
+        compound.setFloat("AerialSlashDamage", this.damage);
+        compound.setBoolean("AerialSlashMagic", this.isMagic);
+        compound.setInteger("AerialSlashLifespan", this.lifespan);
+    }
+
+    @Override
+    public void readEntityFromNBT(NBTTagCompound compound) {
+        super.readEntityFromNBT(compound);
+        this.damage = compound.getFloat("AerialSlashDamage");
+        this.isMagic = compound.getBoolean("AerialSlashMagic");
+        this.lifespan = compound.getInteger("AerialSlashLifespan");
     }
 }
