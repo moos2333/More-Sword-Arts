@@ -1,5 +1,6 @@
 package com.moos2333.moreswordarts.item;
 
+import com.moos2333.moreswordarts.Tags;
 import dynamicswordskills.api.IMetadataSkillItem;
 import dynamicswordskills.api.ItemGrantSkill;
 import dynamicswordskills.api.SkillRegistry;
@@ -40,7 +41,7 @@ public class ItemModSkillOrb extends ItemGrantSkill implements IMetadataSkillIte
     public String getItemStackDisplayName(ItemStack stack) {
         SkillBase skill = this.getSkillToGrant(stack);
         if (skill != null) {
-            return new TextComponentTranslation("item.moreswordarts.skill_orb.name", skill.getDisplayName()).getUnformattedText();
+            return new TextComponentTranslation("item." + Tags.MOD_ID + ".skill_orb.name", skill.getDisplayName()).getUnformattedText();
         }
         return super.getItemStackDisplayName(stack);
     }
@@ -49,7 +50,7 @@ public class ItemModSkillOrb extends ItemGrantSkill implements IMetadataSkillIte
     public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
         if (this.isInCreativeTab(tab)) {
             for (SkillBase skill : SkillRegistry.getValues()) {
-                if (skill.getRegistryName() != null && skill.getRegistryName().getNamespace().equals("moreswordarts")) {
+                if (isModSkill(skill)) {
                     items.add(new ItemStack(this, 1, skill.getId()));
                 }
             }
@@ -59,7 +60,7 @@ public class ItemModSkillOrb extends ItemGrantSkill implements IMetadataSkillIte
     @SideOnly(Side.CLIENT)
     public void registerModels() {
         for (SkillBase skill : SkillRegistry.getValues()) {
-            if (skill.getRegistryName() == null || !skill.getRegistryName().getNamespace().equals("moreswordarts")) {
+            if (!isModSkill(skill)) {
                 continue;
             }
             String variant = "moreswordarts:skill_orb_" + skill.getRegistryName().getPath();
@@ -69,5 +70,9 @@ public class ItemModSkillOrb extends ItemGrantSkill implements IMetadataSkillIte
                     new ModelResourceLocation(variant, "inventory")
             );
         }
+    }
+
+    private static boolean isModSkill(SkillBase skill) {
+        return skill.getRegistryName() != null && skill.getRegistryName().getNamespace().equals(Tags.MOD_ID);
     }
 }

@@ -34,13 +34,11 @@ public class AerialSlash extends SkillActive {
 
     public AerialSlash(String translationKey) {
         super(translationKey);
+        this.addDefaultTooltip();
     }
 
     private AerialSlash(AerialSlash skill) {
         super(skill);
-        this.hoverTimer = skill.hoverTimer;
-        this.secondBeamTimer = skill.secondBeamTimer;
-        this.usedInAir = skill.usedInAir;
     }
 
     @Override
@@ -67,8 +65,6 @@ public class AerialSlash extends SkillActive {
     @SideOnly(Side.CLIENT)
     @Override
     public void addInformation(List<String> desc, EntityPlayer player) {
-        desc.add(new TextComponentTranslation("skill.dss.aerial_slash.tooltip").getUnformattedText());
-
         float multiplier = ModConfig.aerialSlash.baseMultiplier + ModConfig.aerialSlash.perLevelMultiplier * this.level;
         float flat = ModConfig.aerialSlash.baseFlatDamage + ModConfig.aerialSlash.perLevelFlatDamage * this.level;
         desc.add(new TextComponentTranslation("skill.dss.aerial_slash.info.damage", (int)(multiplier * 100), (int)flat).getUnformattedText());
@@ -124,17 +120,14 @@ public class AerialSlash extends SkillActive {
         player.fallDistance = 0;
 
         if (!world.isRemote) {
-            float multiplier = ModConfig.aerialSlash.baseMultiplier + ModConfig.aerialSlash.perLevelMultiplier * this.level;
-            float flat = ModConfig.aerialSlash.baseFlatDamage + ModConfig.aerialSlash.perLevelFlatDamage * this.level;
-            float playerDmg = (float) player.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue();
-            float finalDamage = (playerDmg * multiplier) + flat;
+            float finalDamage = this.getBeamDamage(player);
 
             ItemStack offhand = player.getHeldItemOffhand();
             boolean isMagic = !offhand.isEmpty() && offhand.getItem().getRegistryName() != null && offhand.getItem().getRegistryName().equals(MAGIC_DEVICE_ID);
             boolean isShield = !offhand.isEmpty() && offhand.getItem().isShield(offhand, player);
             boolean isDualSword = PlayerUtils.isSword(offhand);
 
-            this.spawnBeam(world, player, finalDamage, isMagic, 0.0F);
+            this.spawnBeam(world, player, finalDamage, isMagic);
 
             if (isDualSword) {
                 this.secondBeamTimer = 3;
@@ -171,12 +164,7 @@ public class AerialSlash extends SkillActive {
                 if (this.secondBeamTimer == 0) {
                     World world = player.world;
                     if (!world.isRemote) {
-                        float multiplier = ModConfig.aerialSlash.baseMultiplier + ModConfig.aerialSlash.perLevelMultiplier * this.level;
-                        float flat = ModConfig.aerialSlash.baseFlatDamage + ModConfig.aerialSlash.perLevelFlatDamage * this.level;
-                        float playerDmg = (float) player.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue();
-                        float finalDamage = (playerDmg * multiplier) + flat;
-
-                        this.spawnBeam(world, player, finalDamage, false, 0.0F);
+                        this.spawnBeam(world, player, this.getBeamDamage(player), false);
                     }
                     this.triggerVisualFeedback(world, player);
                 }
@@ -200,10 +188,17 @@ public class AerialSlash extends SkillActive {
         player.resetCooldown();
     }
 
-    private void spawnBeam(World world, EntityPlayer player, float damage, boolean isMagic, float yawOffset) {
+    private float getBeamDamage(EntityPlayer player) {
+        float multiplier = ModConfig.aerialSlash.baseMultiplier + ModConfig.aerialSlash.perLevelMultiplier * this.level;
+        float flat = ModConfig.aerialSlash.baseFlatDamage + ModConfig.aerialSlash.perLevelFlatDamage * this.level;
+        float playerDmg = (float) player.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue();
+        return (playerDmg * multiplier) + flat;
+    }
+
+    private void spawnBeam(World world, EntityPlayer player, float damage, boolean isMagic) {
         EntityAerialSlashBeam beam = new EntityAerialSlashBeam(world, player, damage, isMagic);
 
-        double yaw = Math.toRadians(player.rotationYaw + yawOffset);
+        double yaw = Math.toRadians(player.rotationYaw);
         double pitch = Math.toRadians(player.rotationPitch);
         double offset = 1.0D;
 
@@ -213,7 +208,7 @@ public class AerialSlash extends SkillActive {
                 player.posZ + Math.cos(yaw) * Math.cos(pitch) * offset
         );
 
-        beam.shoot(player, player.rotationPitch, player.rotationYaw + yawOffset, 0.0F, ModConfig.aerialSlash.beamSpeed, 1.0F);
+        beam.shoot(player, player.rotationPitch, player.rotationYaw, 0.0F, ModConfig.aerialSlash.beamSpeed, 1.0F);
         world.spawnEntity(beam);
     }
 }

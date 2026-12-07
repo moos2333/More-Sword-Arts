@@ -45,7 +45,8 @@ public class EntityAerialSlashBeam extends EntityThrowable {
         if (!this.world.isRemote) {
             if (result.entityHit instanceof EntityLivingBase) {
                 EntityLivingBase target = (EntityLivingBase) result.entityHit;
-                EntityPlayer owner = (EntityPlayer) this.getThrower();
+                EntityLivingBase thrower = this.getThrower();
+                EntityPlayer owner = thrower instanceof EntityPlayer ? (EntityPlayer) thrower : null;
 
                 if (target != owner && owner != null) {
                     target.hurtResistantTime = 0;
