@@ -29,5 +29,5 @@ public class HorizenCutConfig {
     public static int immobilizeTicks = 50;
 
     @Config.RangeDouble(min = 0.0D, max = 20.0D)
-    public static float exhaustion = 3.0F;
+    public static float exhaustion = 12.0F;
 }

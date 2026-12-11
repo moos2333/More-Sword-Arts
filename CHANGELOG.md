@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1] - 2026-12-11
+
+### Changed
+- Blade Thrust base exhaustion changed from 3 to 6.
+- Horizon Cut base exhaustion changed from 3 to 12.
+
 ## [0.2.0] - 2026-12-11
 
 ### Added

@@ -28,7 +28,7 @@ public class BladeThrustConfig {
     public static float secondMaxSpeedMultiplierBonus = 0.20F;
 
     @Config.RangeDouble(min = 0.0D, max = 100.0D)
-    public static float exhaustion = 3.0F;
+    public static float exhaustion = 6.0F;
 
     @Config.RangeDouble(min = 0.1D, max = 50.0D)
     public static float thrustBaseSpeed = 0.60F;
