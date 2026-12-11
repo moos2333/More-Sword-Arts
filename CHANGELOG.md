@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.9] - 2026-12-11
+
+### Fixed
+- The dual-wield follow-up thrust now recalculates its heading toward the target's current position instead of continuing along the first thrust's original direction, which could carry the player past the target and make the second thrust miss.
+
 ## [0.1.8] - 2026-12-11
 
 ### Fixed

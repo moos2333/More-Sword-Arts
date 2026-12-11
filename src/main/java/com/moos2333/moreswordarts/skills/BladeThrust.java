@@ -139,11 +139,7 @@ public class BladeThrust extends SkillActive {
         if (!(this.target instanceof EntityLivingBase) || this.target.isDead) {
             return false;
         }
-        Vec3d direction = new Vec3d(this.target.posX - player.posX, 0.0D, this.target.posZ - player.posZ);
-        if (direction.lengthSquared() < 1.0E-4D) {
-            direction = new Vec3d(-Math.sin(Math.toRadians(player.rotationYaw)), 0.0D, Math.cos(Math.toRadians(player.rotationYaw)));
-        }
-        this.trajectory = direction.normalize();
+        this.setTrajectory(player);
         this.phase = WINDUP;
         this.phaseTimer = BladeThrustConfig.windupTicks;
         this.firstHit = false;
@@ -223,6 +219,7 @@ public class BladeThrust extends SkillActive {
             boolean passed = relative.dotProduct(this.trajectory) > 0.5D;
             if (passed || this.phaseTimer <= 0) {
                 if (this.dual && this.firstHit) {
+                    this.setTrajectory(player);
                     this.phase = SECOND_WINDUP;
                     this.phaseTimer = BladeThrustConfig.secondWindupTicks;
                 } else {
@@ -302,6 +299,14 @@ public class BladeThrust extends SkillActive {
         living.attackEntityFrom(source, damage);
         PlayerUtils.playSoundAtEntity(player.world, player, ModSounds.SWORD_STRIKE, SoundCategory.PLAYERS, 0.6F, 0.8F);
         DSSPlayerInfo.get(player).setAttackCooldown(BladeThrustConfig.dualRecoveryTicks);
+    }
+
+    private void setTrajectory(EntityPlayer player) {
+        Vec3d direction = new Vec3d(this.target.posX - player.posX, 0.0D, this.target.posZ - player.posZ);
+        if (direction.lengthSquared() < 1.0E-4D) {
+            direction = new Vec3d(-Math.sin(Math.toRadians(player.rotationYaw)), 0.0D, Math.cos(Math.toRadians(player.rotationYaw)));
+        }
+        this.trajectory = direction.normalize();
     }
 
     private double getThrustSpeed(EntityPlayer player) {
