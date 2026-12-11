@@ -15,9 +15,17 @@ skill.dss.aerial_slash.info.range=剑气射程：%s 格（魔导具：%s 格）
 # Skill: Blade Thrust
 skill.dss.blade_thrust.name=剑刃突刺
 skill.dss.blade_thrust.activation=[剑] [锁定] [目标]\n锁定目标后按住右键，再按下左键发动。
-skill.dss.blade_thrust.tooltip=化作一道寒芒，贯穿眼前的敌人。
+skill.dss.blade_thrust.tooltip=迅速逼近敌人，施展锐利的突刺攻击。
 skill.dss.blade_thrust.description=将剑尖直指目标，在一瞬间爆发出惊人的突刺。\n\n发动时会先有一个短暂的预备动作，剑身缓缓压低；紧接着你便沿着瞄准方向冲向锁定目标，并在越过目标后停下。\n\n伤害随技能等级与移动速度提升：移动速度每比基础值高10%%，伤害倍率提升1%%，最多提升36%%；超出部分每10%%额外增加1点固定伤害，最高+10。移动速度越快，突刺的速度也越快。\n\n双剑在手时，第一次突刺结束后会再次发动一次追击突刺，同样需要预备动作，倍率较低且移速加成最多提供20%%倍率，收尾时间也略长；单持剑时收尾极短。
 skill.dss.blade_thrust.info.damage=突刺伤害：%s%% + %s
 skill.dss.blade_thrust.info.dual=双剑追击：%s%%
 skill.dss.blade_thrust.info.speed=移速每+10%%：伤害倍率+1%%，上限+36%%
 skill.dss.blade_thrust.info.flat=移速超出部分每10%%：固定伤害+1，上限+10
+# Skill: Horizon Cut
+skill.dss.horizen_cut.name=水平横斩
+skill.dss.horizen_cut.activation=[剑] [锁定] [目标]\n锁定近身目标后，在短时间内连续点击两次左键发动。
+skill.dss.horizen_cut.tooltip=进行迅捷的反手斩击，出奇制胜。
+skill.dss.horizen_cut.description=将力量倾注于一次干脆的横斩。\n\n必须锁定近身范围内的目标，并在短时间内连续点击两次左键才能发动。发动时先有短暂的预备动作，随后挥出一记横斩。\n\n单手剑时，横斩伤害为普通攻击的100%%每级。双持剑时，改为快速挥出两击，每击50%%每级，第二击在半秒后自动追上。\n\n若在发动期间被击中，横斩会被打断，并使你短时间内无法移动和攻击。
+skill.dss.horizen_cut.info.damage=单手横斩：普通攻击的 %s%%
+skill.dss.horizen_cut.info.dual=双剑每击：普通攻击的 %s%%
+

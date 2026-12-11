@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.0] - 2026-12-11
+
+### Added
+- New skill: Horizon Cut, an enhanced ordinary attack with a brief wind-up and recovery. Lock on to a target within melee reach and double-click left-click to activate.
+- Single sword deals 100% of attack damage per level in one slash. Dual wield splits it into two quick slashes of 50% per level each, with the second following half a second later.
+- Being struck during the execution interrupts the skill and locks the player out of attacking for about 2.5 seconds via DSS's own attack cooldown, while movement is suppressed on the server for the same duration.
+- Matching skill orb, 16x16 icons, Chinese and English localization, and a configurable `horizen_cut` config category.
+
 ## [0.1.9] - 2026-12-11
 
 ### Fixed

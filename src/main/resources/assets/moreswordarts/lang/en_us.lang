@@ -15,9 +15,17 @@ skill.dss.aerial_slash.info.range=Beam Range: %s blocks (Magic Device: %s blocks
 # Skill: Blade Thrust
 skill.dss.blade_thrust.name=Blade Thrust
 skill.dss.blade_thrust.activation=[Sword] [Targeted] [Target]\nLock on to a target, hold right-click, then press left-click to activate.
-skill.dss.blade_thrust.tooltip=Pierce the enemy in a single flash of steel.
+skill.dss.blade_thrust.tooltip=Close in on the enemy and deliver a razor-sharp thrust.
 skill.dss.blade_thrust.description=Point your blade at the target and unleash a stunning thrust.\n\nThe skill opens with a brief preparation as the blade lowers into position; you then dash toward the locked target and come to a stop just past them.\n\nDamage scales with skill level and movement speed: for every 10%% above the base movement speed the damage multiplier gains 1%%, up to 36%%; beyond that each further 10%% grants 1 flat damage, up to +10. The faster you move, the faster you thrust.\n\nWhen dual-wielding, a follow-up thrust follows the first, with its own preparation, a lower multiplier and at most 20%% extra multiplier from movement speed, and a slightly longer recovery; with a single weapon the recovery is very short.
 skill.dss.blade_thrust.info.damage=Thrust Damage: %s%% + %s
 skill.dss.blade_thrust.info.dual=Dual-Wield Follow-up: %s%%
 skill.dss.blade_thrust.info.speed=Per 10%% movement speed: +1%% multiplier, up to +36%%
 skill.dss.blade_thrust.info.flat=Per excess 10%%: +1 flat damage, up to +10
+# Skill: Horizon Cut
+skill.dss.horizen_cut.name=Horizon Cut
+skill.dss.horizen_cut.activation=[Sword] [Targeted] [Target]\nLock on to a nearby target, then click left-click twice in quick succession.
+skill.dss.horizen_cut.tooltip=Strike with a swift backhand slash to catch the enemy off guard.
+skill.dss.horizen_cut.description=Focus your strength into a single clean horizontal slash.\n\nYou must lock on to a target within melee range and click left-click twice in quick succession to activate. A brief preparation precedes the slash.\n\nWith a single sword the slash deals 100%% of your attack per level. When dual-wielding it instead strikes twice in quick succession for 50%% per level each, the second following half a second later.\n\nIf struck during the execution, the slash is interrupted and you are briefly immobilized, unable to move or attack.
+skill.dss.horizen_cut.info.damage=Single Slash: %s%% of attack
+skill.dss.horizen_cut.info.dual=Dual-Wield per Hit: %s%% of attack
+
