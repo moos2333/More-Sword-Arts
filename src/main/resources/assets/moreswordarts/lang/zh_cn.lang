@@ -8,5 +8,16 @@ item.moreswordarts.skill_orb.name=%s技能球
 skill.dss.aerial_slash.name=空舞斩
 skill.dss.aerial_slash.activation=[剑] [锁定]\n潜行跳跃后，在空中时按下右键发动。
 skill.dss.aerial_slash.tooltip=于半空斩出剑气，并短暂滞空。
-skill.dss.aerial_slash.description=将敌人玩弄于股掌之间，于半空斩出锐利的剑气。\n\n技能发动后，你将在空中短暂滞留，期间可自由移动。\n\n根据副手装备的不同，效果也会发生变化：\n魔导具：斩出蕴含魔力的剑气，造成魔法伤害，且飞行距离更远。\n剑类武器：先后斩出两道精准的剑气。\n盾牌：滞空期间获得抗性提升效果。
-skill.dss.aerial_slash.info.damage=伤害：%d%% + %d
+skill.dss.aerial_slash.description=将敌人玩弄于股掌之间，于半空斩出锐利的剑气。\n\n技能发动后，你将在空中短暂滞留，期间可自由移动。\n\n根据副手装备的不同，效果也会发生变化：\n魔导具：斩出蕴含魔力的剑气，造成魔法伤害，且射程更远。\n剑类武器：先后斩出两道精准的剑气。\n盾牌：滞空期间获得抗性提升效果。
+skill.dss.aerial_slash.info.damage=伤害：%s%% + %s
+skill.dss.aerial_slash.info.range=剑气射程：%s 格（魔导具：%s 格）
+
+# Skill: Blade Thrust
+skill.dss.blade_thrust.name=剑刃突刺
+skill.dss.blade_thrust.activation=[剑] [锁定] [目标]\n锁定目标后按住右键，再按下左键发动。
+skill.dss.blade_thrust.tooltip=化作一道寒芒，贯穿眼前的敌人。
+skill.dss.blade_thrust.description=将剑尖直指目标，在一瞬间爆发出惊人的突刺。\n\n发动时会先有一个短暂的预备动作，剑身缓缓压低；紧接着你便沿着瞄准方向冲向锁定目标，并在越过目标后停下。\n\n伤害随技能等级与移动速度提升：移动速度每比基础值高10%%，伤害倍率提升1%%，最多提升36%%；超出部分每10%%额外增加1点固定伤害，最高+10。移动速度越快，突刺的速度也越快。\n\n双剑在手时，第一次突刺结束后会再次发动一次追击突刺，同样需要预备动作，倍率较低且移速加成最多提供20%%倍率，收尾时间也略长；单持剑时收尾极短。
+skill.dss.blade_thrust.info.damage=突刺伤害：%s%% + %s
+skill.dss.blade_thrust.info.dual=双剑追击：%s%%
+skill.dss.blade_thrust.info.speed=移速每+10%%：伤害倍率+1%%，上限+36%%
+skill.dss.blade_thrust.info.flat=移速超出部分每10%%：固定伤害+1，上限+10

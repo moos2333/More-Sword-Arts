@@ -9,4 +9,15 @@ skill.dss.aerial_slash.name=Aerial Slash
 skill.dss.aerial_slash.activation=[Sword] [Targeted]\nSneak and jump, then right-click while in mid-air.
 skill.dss.aerial_slash.tooltip=Slash out sword beams from mid-air and hover briefly.
 skill.dss.aerial_slash.description=Toy with your enemies in the palm of your hand by unleashing sharp sword beams from mid-air.\n\nUpon activation, you hover in the air and can move freely.\n\nDepending on the item held in the offhand, the effect changes:\nMagic Device: Deals magic damage and increases beam range.\nSword: Fires two precise sword beams sequentially.\nShield: Grants Resistance II while hovering.
-skill.dss.aerial_slash.info.damage=Damage: %d%% + %d
+skill.dss.aerial_slash.info.damage=Damage: %s%% + %s
+skill.dss.aerial_slash.info.range=Beam Range: %s blocks (Magic Device: %s blocks)
+
+# Skill: Blade Thrust
+skill.dss.blade_thrust.name=Blade Thrust
+skill.dss.blade_thrust.activation=[Sword] [Targeted] [Target]\nLock on to a target, hold right-click, then press left-click to activate.
+skill.dss.blade_thrust.tooltip=Pierce the enemy in a single flash of steel.
+skill.dss.blade_thrust.description=Point your blade at the target and unleash a stunning thrust.\n\nThe skill opens with a brief preparation as the blade lowers into position; you then dash toward the locked target and come to a stop just past them.\n\nDamage scales with skill level and movement speed: for every 10%% above the base movement speed the damage multiplier gains 1%%, up to 36%%; beyond that each further 10%% grants 1 flat damage, up to +10. The faster you move, the faster you thrust.\n\nWhen dual-wielding, a follow-up thrust follows the first, with its own preparation, a lower multiplier and at most 20%% extra multiplier from movement speed, and a slightly longer recovery; with a single weapon the recovery is very short.
+skill.dss.blade_thrust.info.damage=Thrust Damage: %s%% + %s
+skill.dss.blade_thrust.info.dual=Dual-Wield Follow-up: %s%%
+skill.dss.blade_thrust.info.speed=Per 10%% movement speed: +1%% multiplier, up to +36%%
+skill.dss.blade_thrust.info.flat=Per excess 10%%: +1 flat damage, up to +10

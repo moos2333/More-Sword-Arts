@@ -4,6 +4,7 @@ import com.moos2333.moreswordarts.client.RenderAerialSlashBeam;
 import com.moos2333.moreswordarts.entity.EntityAerialSlashBeam;
 import com.moos2333.moreswordarts.item.ItemModSkillOrb;
 import com.moos2333.moreswordarts.skills.AerialSlash;
+import com.moos2333.moreswordarts.skills.BladeThrust;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -32,6 +33,7 @@ public class MoreSwordArts {
     public static final Logger LOGGER = LogManager.getLogger(Tags.MOD_NAME);
 
     public static AerialSlash aerialSlash;
+    public static BladeThrust bladeThrust;
     public static Item itemModSkillOrb;
     public static CreativeTabs tabMoreSwordArts;
 
@@ -41,6 +43,9 @@ public class MoreSwordArts {
 
         aerialSlash = new AerialSlash("aerial_slash");
         aerialSlash.setIconLocation("moreswordarts:textures/skills/aerial_slash.png").register("aerial_slash");
+
+        bladeThrust = new BladeThrust("blade_thrust");
+        bladeThrust.setIconLocation("moreswordarts:textures/skills/blade_thrust.png").register("blade_thrust");
 
         itemModSkillOrb = new ItemModSkillOrb();
         itemModSkillOrb.setRegistryName(Tags.MOD_ID, "skill_orb");

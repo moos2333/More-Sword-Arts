@@ -1,5 +1,45 @@
 # Changelog
 
+## [0.1.8] - 2026-12-11
+
+### Fixed
+- Aerial Slash beams no longer vanish from the client's view immediately after being fired while still dealing damage. The range and origin were saved to NBT but never sent in the entity spawn packet, so the client read them as zero and culled the beam on its first tick. These values are now synchronized through `IEntityAdditionalSpawnData`.
+
+## [0.1.7] - 2026-12-11
+
+### Changed
+- Aerial Slash beams now have a defined range instead of travelling until they hit something. A normal beam reaches 6 blocks and a magic device beam reaches 12 blocks, both measured from the caster.
+- New config options `beamRange` and `magicBeamRange` in the `aerial_slash` category to tune both ranges.
+- The skill information line now lists the beam range and the magic device range.
+
+### Fixed
+- A sword beam could outlive its intended range and keep travelling far past the caster. Its lifetime is now derived from its range, so a beam always disappears once it has covered its range.
+
+## [0.1.6] - 2026-12-11
+
+### Fixed
+- Blade Thrust no longer turns the view away from the target. The facing angle was derived from the reversed vector, which pointed the player 180 degrees off.
+- The dual wield follow-up thrust now lands reliably: its hit is checked every tick while the follow-up runs instead of once after the wind-up, by which point the target had already been left behind.
+
+### Changed
+- Blade Thrust now opens with a short wind-up (5 ticks by default) that lowers the blade into the striking pose, mirroring the base mod's spin attack charge. The dual wield follow-up has its own wind-up as well.
+- Thrust speed is now split into a fixed base value and a movement speed contribution: the base thrust is faster, while the bonus granted by movement speed is smaller than before. Movement speed still makes the thrust faster.
+- Blade Thrust plays the base mod's sword swing sound on activation and its sword hit sound on impact.
+- Skill icons were redrawn from the original game art: a golden blade edge pointing into an orange fan with a dark red core.
+- Skill descriptions now use formal wording (preparation and recovery) instead of informal terms, and the information lines were split for readability.
+
+### Changed
+- `blade_thrust` config keys renamed: `thrustSpeedMultiplier` to `thrustBaseSpeed`, `secondThrustDelay` to `secondWindupTicks`, `singleRecovery` to `singleRecoveryTicks`, `dualRecovery` to `dualRecoveryTicks`. New keys: `thrustSpeedFromMoveSpeed`, `secondThrustSpeedRatio`, `windupTicks`, `secondDashTicks`.
+
+## [0.1.5] - 2026-12-10
+
+### Added
+- New skill: Blade Thrust (Sword Thrust). Lock on to a target, hold right-click, then press left-click to charge at it, passing through before stopping. Damage scales with level and movement speed, including the excess-speed flat bonus. Dual wielding adds a shorter second thrust with its own multiplier and slightly longer recovery.
+- Matching skill orb, 16x16 skill/item icons, Chinese and English localization, and a configurable `blade_thrust` config category.
+
+### Fixed
+- Numeric placeholders in the skill info lines now use `%s`, which is the only numeric form supported by Minecraft 1.12 translation components. Previously the Aerial Slash damage line rendered as a raw translation key.
+
 ## [0.1.4] - 2026-12-07
 
 ### Fixed

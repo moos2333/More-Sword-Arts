@@ -21,6 +21,12 @@ public class ModConfig {
         public int hoverDuration = 20;
         public float beamSpeed = 1.5F;
 
+        @Config.Comment("Maximum distance a normal sword beam travels, in blocks. Measured from the caster.")
+        public int beamRange = 6;
+
+        @Config.Comment("Maximum distance a magic device sword beam travels, in blocks. Measured from the caster.")
+        public int magicBeamRange = 12;
+
         @Config.Comment("Air movement factor during hover. Vanilla default is 0.02F. Try 0.1F for fast, 0.15F for extremely fast.")
         public float hoverMoveFactor = 0.1F;
     }

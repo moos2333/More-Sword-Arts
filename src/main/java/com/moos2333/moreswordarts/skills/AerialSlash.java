@@ -67,7 +67,8 @@ public class AerialSlash extends SkillActive {
     public void addInformation(List<String> desc, EntityPlayer player) {
         float multiplier = ModConfig.aerialSlash.baseMultiplier + ModConfig.aerialSlash.perLevelMultiplier * this.level;
         float flat = ModConfig.aerialSlash.baseFlatDamage + ModConfig.aerialSlash.perLevelFlatDamage * this.level;
-        desc.add(new TextComponentTranslation("skill.dss.aerial_slash.info.damage", (int)(multiplier * 100), (int)flat).getUnformattedText());
+        desc.add(new TextComponentTranslation("skill.dss.aerial_slash.info.damage", String.valueOf((int)(multiplier * 100)), String.valueOf((int)flat)).getUnformattedText());
+        desc.add(new TextComponentTranslation("skill.dss.aerial_slash.info.range", String.valueOf(ModConfig.aerialSlash.beamRange), String.valueOf(ModConfig.aerialSlash.magicBeamRange)).getUnformattedText());
         desc.add(this.getExhaustionDisplay(this.getExhaustion()));
     }
 
@@ -196,7 +197,8 @@ public class AerialSlash extends SkillActive {
     }
 
     private void spawnBeam(World world, EntityPlayer player, float damage, boolean isMagic) {
-        EntityAerialSlashBeam beam = new EntityAerialSlashBeam(world, player, damage, isMagic);
+        float range = isMagic ? ModConfig.aerialSlash.magicBeamRange : ModConfig.aerialSlash.beamRange;
+        EntityAerialSlashBeam beam = new EntityAerialSlashBeam(world, player, damage, isMagic, range, ModConfig.aerialSlash.beamSpeed);
 
         double yaw = Math.toRadians(player.rotationYaw);
         double pitch = Math.toRadians(player.rotationPitch);
