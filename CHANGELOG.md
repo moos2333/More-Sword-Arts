@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.2] - 2026-12-18
+
+### Fixed
+- Removed the stale `MixinConfigs` manifest attribute. The jar declared `mixins.moreswordarts.json` which does not exist; MixinBooter 12+ treats a declared-but-missing config as fatal and refused to launch the game. The mod never shipped mixin functionality, so this changes nothing at runtime.
+
+
 ## [0.2.1] - 2026-12-11
 
 ### Changed
