@@ -100,13 +100,18 @@ public class BladeThrust extends SkillActive {
         return Math.max(1.0F, BladeThrustConfig.exhaustion - 0.2F * this.level);
     }
 
+    private static Entity getLockedTarget(EntityPlayer player) {
+        DSSPlayerInfo info = DSSPlayerInfo.get(player);
+        ILockOnTarget lock = info == null ? null : info.getTargetingSkill();
+        return lock == null || !lock.isLockedOn() ? null : lock.getCurrentTarget();
+    }
+
     @Override
     public boolean canUse(EntityPlayer player) {
         if (!super.canUse(player) || this.isActive() || !PlayerUtils.isSwordOrProvider(player.getHeldItemMainhand(), this)) {
             return false;
         }
-        ILockOnTarget lock = DSSPlayerInfo.get(player).getTargetingSkill();
-        Entity current = lock == null || !lock.isLockedOn() ? null : lock.getCurrentTarget();
+        Entity current = getLockedTarget(player);
         return current instanceof EntityLivingBase && !current.isDead && player.getDistanceSq(current) <= 100.0D;
     }
 
@@ -134,8 +139,7 @@ public class BladeThrust extends SkillActive {
 
     @Override
     protected boolean onActivated(World world, EntityPlayer player) {
-        ILockOnTarget lock = DSSPlayerInfo.get(player).getTargetingSkill();
-        this.target = lock == null ? null : lock.getCurrentTarget();
+        this.target = getLockedTarget(player);
         if (!(this.target instanceof EntityLivingBase) || this.target.isDead) {
             return false;
         }

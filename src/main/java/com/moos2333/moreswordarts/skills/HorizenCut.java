@@ -83,7 +83,7 @@ public class HorizenCut extends SkillActive {
 
     @Override
     public boolean isActive() {
-        return this.phase != IDLE || this.immobilizeTimer > 0;
+        return this.phase != IDLE;
     }
 
     @SideOnly(Side.CLIENT)
@@ -185,8 +185,9 @@ public class HorizenCut extends SkillActive {
                 player.motionX = 0.0D;
                 player.motionZ = 0.0D;
                 player.jumpMovementFactor = 0.0F;
-                DSSPlayerInfo.get(player).setAttackCooldown(50);
-                if (this.immobilizeTimer == 0) {
+                if (this.immobilizeTimer > 0) {
+                    DSSPlayerInfo.get(player).setAttackCooldown(50);
+                } else {
                     this.clearState(player);
                 }
             }
@@ -197,10 +198,9 @@ public class HorizenCut extends SkillActive {
             return;
         }
 
-        if (this.target == null || this.target.isDead || !TargetUtils.canReachTarget(player, this.target)) {
+        if (this.phase != RECOVERY && (this.target == null || this.target.isDead || !TargetUtils.canReachTarget(player, this.target))) {
             this.phase = RECOVERY;
             this.phaseTimer = HorizenCutConfig.recoveryTicks;
-            return;
         }
 
         --this.phaseTimer;
@@ -257,12 +257,11 @@ public class HorizenCut extends SkillActive {
 
     @Override
     public boolean onBeingAttacked(EntityPlayer player, DamageSource source) {
-        if (this.phase == IDLE && this.immobilizeTimer == 0) {
+        if (this.phase == IDLE) {
             return false;
         }
         this.immobilizeTimer = HorizenCutConfig.immobilizeTicks;
-        this.phase = IDLE;
-        this.secondTimer = 0;
+        this.deactivate(player);
         if (!player.world.isRemote && player instanceof EntityPlayerMP) {
             DSSPlayerInfo info = DSSPlayerInfo.get(player);
             info.setAttackCooldown(50);
@@ -282,6 +281,7 @@ public class HorizenCut extends SkillActive {
         this.phaseTimer = 0;
         this.target = null;
         this.firstHit = false;
+        this.secondLaunched = false;
         this.secondTimer = 0;
         player.jumpMovementFactor = 0.02F;
     }

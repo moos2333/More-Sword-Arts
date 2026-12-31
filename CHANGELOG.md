@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.4] - 2026-12-31
+
+### Changed
+- Blade Thrust: dropped the invulnerability-frame bypass that was added to the first thrust in 0.2.3. Activating the skill consumes the left click before it reaches vanilla combat, so no ordinary attack precedes the thrust. The follow-up thrust keeps its bypass, since the target is still invulnerable from the first thrust when it lands.
+
+## [0.2.3] - 2026-12-31
+
+### Fixed
+- Aerial Slash: hover now properly ends and deactivates the skill on both sides. Previously the hover timer reached zero before deactivation was requested, so the skill was never cleaned up: the air movement factor stayed at the hover value permanently and no deactivation was synchronized.
+- Horizon Cut: the recovery phase no longer restarts itself forever when the target dies, disappears, or leaves reach while recovering. Previously this could leave the skill permanently active and unusable.
+- Horizon Cut: being struck now properly deactivates the skill on the client as well as the server, so the animation stops and the dual-wield follow-up slash can no longer go through while immobilized. This also removes the repeated "still active after onDeactivated" error log and the extra server-side attack lockout tick.
+
+### Changed
+- Minor cleanup: Aerial Slash tooltip keys derive from the skill's translation key, magic device detection uses a constant-first comparison, Blade Thrust shares one null-safe locked-target lookup, and the skill orb model registration uses the generated mod id.
+
+
 ## [0.2.2] - 2026-12-18
 
 ### Fixed

@@ -67,8 +67,8 @@ public class AerialSlash extends SkillActive {
     public void addInformation(List<String> desc, EntityPlayer player) {
         float multiplier = ModConfig.aerialSlash.baseMultiplier + ModConfig.aerialSlash.perLevelMultiplier * this.level;
         float flat = ModConfig.aerialSlash.baseFlatDamage + ModConfig.aerialSlash.perLevelFlatDamage * this.level;
-        desc.add(new TextComponentTranslation("skill.dss.aerial_slash.info.damage", String.valueOf((int)(multiplier * 100)), String.valueOf((int)flat)).getUnformattedText());
-        desc.add(new TextComponentTranslation("skill.dss.aerial_slash.info.range", String.valueOf(ModConfig.aerialSlash.beamRange), String.valueOf(ModConfig.aerialSlash.magicBeamRange)).getUnformattedText());
+        desc.add(new TextComponentTranslation(this.getTranslationKey() + ".info.damage", String.valueOf((int)(multiplier * 100)), String.valueOf((int)flat)).getUnformattedText());
+        desc.add(new TextComponentTranslation(this.getTranslationKey() + ".info.range", String.valueOf(ModConfig.aerialSlash.beamRange), String.valueOf(ModConfig.aerialSlash.magicBeamRange)).getUnformattedText());
         desc.add(this.getExhaustionDisplay(this.getExhaustion()));
     }
 
@@ -124,7 +124,7 @@ public class AerialSlash extends SkillActive {
             float finalDamage = this.getBeamDamage(player);
 
             ItemStack offhand = player.getHeldItemOffhand();
-            boolean isMagic = !offhand.isEmpty() && offhand.getItem().getRegistryName() != null && offhand.getItem().getRegistryName().equals(MAGIC_DEVICE_ID);
+            boolean isMagic = !offhand.isEmpty() && MAGIC_DEVICE_ID.equals(offhand.getItem().getRegistryName());
             boolean isShield = !offhand.isEmpty() && offhand.getItem().isShield(offhand, player);
             boolean isDualSword = PlayerUtils.isSword(offhand);
 
@@ -155,7 +155,6 @@ public class AerialSlash extends SkillActive {
         }
 
         if (this.isActive()) {
-            --this.hoverTimer;
             player.motionY = 0;
             player.fallDistance = 0;
             player.jumpMovementFactor = ModConfig.aerialSlash.hoverMoveFactor;
@@ -171,7 +170,9 @@ public class AerialSlash extends SkillActive {
                 }
             }
 
-            if (this.hoverTimer <= 0) {
+            if (this.hoverTimer > 1) {
+                --this.hoverTimer;
+            } else {
                 this.deactivate(player);
             }
         }

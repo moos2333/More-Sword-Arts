@@ -63,7 +63,7 @@ public class ItemModSkillOrb extends ItemGrantSkill implements IMetadataSkillIte
             if (!isModSkill(skill)) {
                 continue;
             }
-            String variant = "moreswordarts:skill_orb_" + skill.getRegistryName().getPath();
+            String variant = Tags.MOD_ID + ":skill_orb_" + skill.getRegistryName().getPath();
             ModelLoader.setCustomModelResourceLocation(
                     this,
                     skill.getId(),
